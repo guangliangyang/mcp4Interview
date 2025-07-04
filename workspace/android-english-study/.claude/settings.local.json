@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "Bash(java:*)",
-      "Bash(/usr/libexec/java_home:*)"
+      "Bash(/usr/libexec/java_home:*)",
+      "Bash(chmod:*)",
+      "Bash(flutter:*)",
+      "Bash(export:*)",
+      "Bash(cp:*)"
     ],
     "deny": []
   }
