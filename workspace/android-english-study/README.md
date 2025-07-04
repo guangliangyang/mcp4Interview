@@ -1,70 +1,176 @@
-# English Study Android App
+# English Study - YouTube English Learning App
 
-An Android application for English language learning that converts text to high-quality speech using Google Cloud Text-to-Speech API.
+A Flutter application for learning English through YouTube videos with interactive transcripts, real-time synchronization, and comprehensive learning features.
 
 ## Features
 
-- **Text Input**: Upload or type English text for study
-- **Professional TTS**: Uses Google Cloud Text-to-Speech API for high-quality audio generation
-- **Text-Audio Pairs**: Saves text and corresponding audio files as study pairs
-- **Playback Controls**: Adjustable playback speed (0.5x to 2.5x)
-- **Search Functionality**: Search through saved text entries
-- **Modern UI**: Material Design 3 interface inspired by reading apps
+### 🎥 Video Learning
+- **YouTube Integration**: Load and play any YouTube video
+- **Transcript Sync**: Real-time transcript synchronization with video playback
+- **Click-to-Seek**: Click on any transcript segment to jump to that time
+- **Loop Mode**: Repeat videos for intensive learning
+- **Swipe Controls**: Hide/show video player with swipe gestures
 
-## Requirements
+### 📱 User Experience
+- **Dark Theme**: Eye-friendly dark theme optimized for learning
+- **Google Sign-In**: Secure authentication with Google accounts
+- **Progress Tracking**: Keep track of learning progress and statistics
+- **Responsive Design**: Works on phones and tablets
 
-- Android 7.0 (API level 24) or higher
-- Google Cloud Text-to-Speech API credentials
-- Internet connection for audio generation
+### 🎯 Learning Features
+- **Chinese Translations**: Built-in Chinese translations for better comprehension
+- **Keyword Highlighting**: Important words and phrases highlighted
+- **Search Functionality**: Search through transcript content
+- **Pronunciation Guide**: IPA pronunciation for difficult words
+- **Speed Control**: Adjustable playback speed (0.5x to 2.0x)
 
-## Setup
+### 📊 Analytics & Progress
+- **Study Time Tracking**: Monitor daily and total study time
+- **Video Progress**: Resume videos from where you left off
+- **Learning Statistics**: Comprehensive learning analytics
+- **Streak Tracking**: Maintain learning streaks
 
-1. **Google Cloud Setup**:
-   - Create a Google Cloud Project
-   - Enable the Text-to-Speech API
-   - Create service account credentials
-   - Download the JSON credentials file
+## Screenshots
 
-2. **Android Setup**:
-   - Place the credentials JSON file in the app's assets folder
-   - Set the `GOOGLE_APPLICATION_CREDENTIALS` environment variable
+*Add screenshots here when available*
 
-3. **Build**:
+## Installation
+
+### Prerequisites
+- Flutter SDK 3.2.0 or higher
+- Dart SDK 2.18.0 or higher
+- Android Studio or VS Code
+- Google API Key (for YouTube Data API)
+
+### Setup Instructions
+
+1. **Clone the repository**
    ```bash
-   ./gradlew assembleDebug
+   git clone https://github.com/yourusername/android-english-study.git
+   cd android-english-study
    ```
 
-## Architecture
+2. **Install dependencies**
+   ```bash
+   flutter pub get
+   ```
 
-- **MVVM Pattern**: Uses ViewModel and LiveData for UI state management
-- **Room Database**: Local storage for text entries and metadata
-- **Kotlin Coroutines**: Asynchronous operations for TTS and database
-- **Material Design 3**: Modern UI components and theming
+3. **Configure Google Sign-In**
+   - Go to [Google Cloud Console](https://console.cloud.google.com/)
+   - Create a new project or select existing one
+   - Enable Google Sign-In API
+   - Create OAuth 2.0 credentials
+   - Download `google-services.json` for Android and `GoogleService-Info.plist` for iOS
+   - Place them in the appropriate directories
 
-## Key Components
+4. **Configure YouTube API**
+   - Enable YouTube Data API v3 in Google Cloud Console
+   - Create an API key
+   - Replace `YOUR_YOUTUBE_API_KEY` in `lib/services/transcript_service.dart`
 
-- `TTSService`: Handles Google Cloud Text-to-Speech integration
-- `AudioPlayer`: Manages audio playback with speed control
-- `TextEntry`: Data model for text-audio pairs
-- `AppDatabase`: Room database for local storage
+5. **Run the app**
+   ```bash
+   flutter run
+   ```
 
-## Usage
+## Project Structure
 
-1. Open the app and tap the "+" button to add new text
-2. Enter a title and paste/type your English text
-3. Tap "Generate Audio" to create the speech file
-4. Use playback controls to listen at different speeds
-5. All entries are saved locally for future study
+```
+lib/
+├── models/
+│   ├── transcript.dart      # Transcript data models
+│   └── user.dart           # User and preferences models
+├── services/
+│   ├── auth_service.dart   # Authentication service
+│   └── transcript_service.dart # Transcript fetching service
+├── screens/
+│   ├── auth_screen.dart    # Login/authentication screen
+│   └── youtube_learning_screen.dart # Main learning screen
+├── widgets/
+│   ├── transcript_widget.dart # Transcript display widget
+│   └── video_controls_widget.dart # Video controls widget
+└── main.dart              # App entry point
+```
 
-## API Usage
+## Configuration
 
-The app uses Google Cloud Text-to-Speech with the following configuration:
-- Voice: `en-US-Studio-O` (high-quality female voice)
-- Format: MP3
-- Language: English (US)
+### Android Configuration
+- **Target SDK**: 33
+- **Min SDK**: 21
+- **Permissions**: Internet, Network State, Wake Lock
+- **Deep Links**: YouTube URL handling
 
-## Permissions
+### iOS Configuration
+- **Target iOS**: 11.0+
+- **Permissions**: Network access
+- **Background Modes**: Audio playback
+- **URL Schemes**: YouTube URL handling
 
-- `INTERNET`: Required for Google Cloud API calls
-- `RECORD_AUDIO`: For potential future voice features
-- `WRITE_EXTERNAL_STORAGE`: For audio file storage
+## API Keys Setup
+
+### YouTube Data API
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Enable YouTube Data API v3
+3. Create credentials (API Key)
+4. Replace in `lib/services/transcript_service.dart`:
+   ```dart
+   static const String _apiKey = 'YOUR_YOUTUBE_API_KEY';
+   ```
+
+### Google Sign-In
+1. Follow [Google Sign-In setup guide](https://developers.google.com/identity/sign-in/android/start-integrating)
+2. Download configuration files
+3. Place `google-services.json` in `android/app/`
+4. Place `GoogleService-Info.plist` in `ios/Runner/`
+
+## Dependencies
+
+### Core Dependencies
+- `flutter`: Flutter framework
+- `youtube_player_flutter`: YouTube video player
+- `google_sign_in`: Google authentication
+- `http`: HTTP requests
+- `xml`: XML parsing for transcripts
+
+### UI Dependencies
+- `cupertino_icons`: iOS-style icons
+- `provider`: State management
+- `url_launcher`: URL handling
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Acknowledgments
+
+- Flutter team for the amazing framework
+- YouTube for providing the video platform
+- Google for authentication and API services
+- All contributors and testers
+
+## Support
+
+For support, email support@englishstudyapp.com or create an issue on GitHub.
+
+## Roadmap
+
+- [ ] Offline transcript storage
+- [ ] Voice recognition for pronunciation practice
+- [ ] Custom vocabulary lists
+- [ ] Social features (sharing progress)
+- [ ] Advanced analytics dashboard
+- [ ] Multi-language support
+- [ ] Tablet-optimized UI
+- [ ] Widget support for quick access
+
+---
+
+Made with ❤️ for English learners worldwide
