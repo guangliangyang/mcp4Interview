@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>面试精灵官网</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 顶部标题栏 -->
+    <div class="title-bar">
+      <div class="title-bar-left">
+        <span class="app-title">面试精灵官网</span>
+      </div>
+      <div class="title-bar-right">
+        <button id="settings-btn" class="control-btn">设置</button>
+        <button id="minimize-btn" class="control-btn">−</button>
+        <button id="close-btn" class="control-btn">×</button>
+      </div>
+    </div>
+
+    <!-- 主要内容区域 -->
+    <div class="main-content">
+      <!-- 左侧功能菜单 -->
+      <div class="sidebar">
+        <div class="sidebar-section">
+          <h3>历史聊天记录</h3>
+          <p>记录历史面试，持续优化</p>
+        </div>
+        
+        <div class="sidebar-section">
+          <h3>文档</h3>
+          <p>管理简历、资料等文档</p>
+        </div>
+        
+        <div class="sidebar-section active">
+          <h3>面试助手聊天框</h3>
+          <p>在线面试辅助</p>
+        </div>
+        
+        <div class="sidebar-section">
+          <h3>简历助手聊天框</h3>
+          <p>离线简历优化、自我介绍优化</p>
+        </div>
+        
+        <div class="sidebar-section">
+          <h3>回复内容相关操作</h3>
+          <p>语音播报、重复生成等功能</p>
+        </div>
+        
+        <div class="sidebar-section">
+          <h3>手动触发AI快答</h3>
+        </div>
+      </div>
+
+      <!-- 中间聊天区域 -->
+      <div class="chat-area">
+        <div class="chat-header">
+          <span class="chat-title">面试精灵</span>
+          <div class="chat-actions">
+            <button class="action-btn">🔄</button>
+            <button class="action-btn">💾</button>
+            <button class="action-btn">⚙️</button>
+          </div>
+        </div>
+        
+        <div class="chat-messages" id="chat-messages">
+          <div class="message assistant-message">
+            <div class="message-header">
+              <span class="message-sender">面试精灵</span>
+              <span class="message-time">2024/12/24 18:12</span>
+            </div>
+            <div class="message-content">
+              <p><strong>面试官问题：</strong>你了解Transformer结构吗？</p>
+              <p><strong>辅助回答：</strong></p>
+              <p>Transformer结构是一种革命性的神经网络架构，主要用于自然语言处理任务，如机器翻译和文本生成。其核心优势在于完全依赖注意力机制...</p>
+              
+              <div class="answer-points">
+                <p><strong>关键点：</strong></p>
+                <ol>
+                  <li><strong>自注意力机制：</strong>Transformer通过自注意力机制捕获输入序列中各个元素之间的关系，使得模型能够并行处理序列数据，大大提高了训练效率。</li>
+                  <li><strong>编码器-解码器架构：</strong>Transformer由编码器和解码器两部分组成，编码器负责输入序列的表示学习，解码器则用于生成输出序列。</li>
+                  <li><strong>多头注意力：</strong>通过多个注意力机制，Transformer能够在不同的表示子空间中学习信息，增强了模型的表达能力。</li>
+                  <li><strong>位置编码：</strong>由于Transformer不依赖于循环结构，因此需要通过位置编码来引入序列中的位置信息。</li>
+                </ol>
+              </div>
+              
+              <p>总结来说，Transformer通过其独特的自注意力机制和编码器-解码器架构，在自然语言处理领域实现了显著的性能提升。</p>
+            </div>
+            <div class="message-actions">
+              <button class="msg-action-btn">✏️</button>
+              <button class="msg-action-btn">📋</button>
+              <button class="msg-action-btn">👍</button>
+              <button class="msg-action-btn">📢</button>
+              <button class="msg-action-btn">🔄</button>
+              <button class="msg-action-btn">💾</button>
+              <button class="msg-action-btn">🏠</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="chat-input-area">
+          <div class="input-actions">
+            <button class="input-action-btn">📎 文件上传</button>
+            <button class="input-action-btn">💬 文本输入框</button>
+            <button class="input-action-btn">🎤 语音输入按钮</button>
+          </div>
+          <div class="input-description">
+            <p>大部分重要可能问题，都试着做通，上传简历、职位描述、参考资料等</p>
+            <p>多种语言交互方式，面试实战中推荐使用"自动-多人聊天"模式（需提前录入个人声音指纹）</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧功能面板 -->
+      <div class="right-panel">
+        <div class="panel-section">
+          <h3>设置</h3>
+          <p>设置主题、语言、音频、账号等</p>
+        </div>
+        
+        <div class="panel-section">
+          <h3>实时语音识别</h3>
+          <p>实时语音识别和声级识别自动检测面试官的问题，并回复</p>
+        </div>
+        
+        <div class="panel-section">
+          <h3>用户输入相关操作</h3>
+          <p>编辑后回复、直接回复等功能</p>
+        </div>
+        
+        <div class="panel-section">
+          <h3>面试精灵自动回复</h3>
+          <p>基于您提供的简历等文档、聊天记录，使用顶尖大模型回复面试官的问题</p>
+        </div>
+        
+        <div class="panel-section">
+          <h3>清除聊天接知</h3>
+          <p>清除当前聊天记录，开启新的面试，可设置保存当前聊天记录</p>
+        </div>
+        
+        <div class="voice-control">
+          <button id="voice-toggle" class="voice-btn">🎤 开始录音</button>
+          <div class="voice-status">
+            <span id="voice-status-text">等待开始...</span>
+            <div class="voice-level-indicator">
+              <div class="voice-level-bar" id="voice-level"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
